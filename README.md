@@ -1,298 +1,196 @@
-<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-hero-dark.svg">
+  <img src=".github/assets/banner-hero-light.svg" alt="vela-ishtar: what you spent on LLMs today, in the macOS menu bar. The border of the pill fills with your daily budget. For the users of one gateway, who have a token for it. For macOS 14 or newer on Apple Silicon, in Swift 6 and AppKit, with no dependencies." width="100%">
+</picture>
 
-# Vela Ishtar
+<p align="center">
+  <a href="#is-it-for-you"><b>Is it for you?</b></a>&nbsp;·&nbsp;
+  <a href="#install"><b>Install</b></a>&nbsp;·&nbsp;
+  <a href="#read-the-pill"><b>Read the pill</b></a>&nbsp;·&nbsp;
+  <a href="#the-popover">The popover</a>&nbsp;·&nbsp;
+  <a href="#your-data">Your data</a>&nbsp;·&nbsp;
+  <a href="#development">Development</a>&nbsp;·&nbsp;
+  <a href="#license">License</a>
+</p>
 
-**Your AI Hub spend, in the corner of your eye — never in your face.**
+# vela-ishtar
 
-A macOS menu bar app that shows your personal AI Hub (LLM gateway) usage at a
-glance. An instrument, not a scoreboard.
+Vela Ishtar is a macOS menu bar app that shows what you spent today on one company's LLM gateway, against your daily budget. It is useful to people who already have a token for that gateway. Other people can read, build and test it, but the released app has no data to show them.
 
-![Platform](https://img.shields.io/badge/platform-macOS%2014%2B%20(Apple%20Silicon)-000000?style=flat-square&logo=apple&logoColor=white)
-![Swift](https://img.shields.io/badge/Swift%206-AppKit%20%C2%B7%20zero%20deps-F05138?style=flat-square&logo=swift&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-275%20passing-30d158?style=flat-square)
-![License](https://img.shields.io/badge/internal-NSX-8a8a8e?style=flat-square)
-[![Changelog](https://img.shields.io/badge/changelog-Keep%20a%20Changelog-blue?style=flat-square)](CHANGELOG.md)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/section-is-it-for-you-dark.svg">
+  <img src=".github/assets/section-is-it-for-you-light.svg" alt="Is it for you?: vela-ishtar / who can use it, and limits" width="100%">
+</picture>
 
-<img src="docs/assets/popover-dark.png" width="340" alt="Vela Ishtar popover">
+## Is it for you?
 
-</div>
+| You have | What works |
+| --- | --- |
+| A token for the gateway | Everything: install the app and paste the token |
+| Your own gateway | A build of your own, after you [change the address](docs/gateway.md) and answer one request in the format of the app. Read the [license note](#license) first |
+| Neither | The code, the build and the tests. The released app opens, asks for a token, and stays empty |
 
-## The menu bar
+Know these limits first:
 
-One pill. Three instruments.
+- **The gateway address is in the code.** No setting changes it. Do not paste a token of another service: the app would send it to this gateway.
+- **Apple Silicon only**, with macOS 14 or newer.
+- **Apple did not notarize the app.** The Homebrew cask removes the quarantine flag, so macOS does not check the app when it opens.
+- **A day ends at midnight UTC**, not at your midnight. The gateway counts the budget that way.
 
-<img src="docs/assets/pill-dark.png" width="240" alt="The pill: burn sparkline, today's spend, and the budget border">
-
-- **The pulse** — a live sparkline of your last hour of burn, age-faded so the
-  newest samples read brightest
-- **The amount** — today's spend in dollars
-- **The border IS the budget** — the pill's own outline traces your daily
-  budget as it fills, and it's the one element allowed to raise its voice. It
-  escalates in one direction only, as the day goes:
-
-| Border | The pill | Meaning |
-|---|---|---|
-| quiet ink | <img src="docs/assets/pill-dark.png" width="150" alt="ink trace at 35% of budget"> | under half your budget |
-| **yellow past 50%** | <img src="docs/assets/pill-notice-dark.png" width="150" alt="yellow trace at 60% of budget"> | a heads-up; nothing to act on yet |
-| **amber past 75%** | <img src="docs/assets/pill-amber-dark.png" width="150" alt="amber trace at 82% of budget"> | the warning, while you can still change course |
-| **closed red loop past 90%** | <img src="docs/assets/pill-exhausted-dark.png" width="150" alt="closed red loop at 95% of budget"> | the alarm, while there's still budget to protect |
-
-The *number* only dims once you've actually spent 100%. The border warns early;
-the app never claims your budget is gone while a tenth of it remains.
-
-<img src="docs/assets/pill-stale-dark.png" width="240" alt="The whole pill dimmed when the gateway is unreachable">
-
-Everything dims when the gateway is unreachable — your data is never silently
-stale.
-
-**Pill size ladder.** Full (88pt, above) → Compact (52pt, drops the sparkline
-and rounds the amount) → Minimal (26pt, the border gauge alone). Pick one from
-the right-click menu under *Pill size*, or leave it on Automatic and it falls to
-Minimal when a notch clips the status item. Right-click also offers *Copy
-today's spend*, *Open history folder*, and *Quit*.
-
-## The popover
-
-Click the pill. One panel, hairlines and whitespace only. It answers four
-questions in the order you'd ask them — how much today, at what pace, on which
-models, and how does this week compare — and each answer holds a fixed slot, so
-the card never resizes under your pointer.
-
-<img src="docs/assets/popover-light.png" width="340" alt="Popover, light appearance">
-
-**How much today?** `$54.51 of $400 today`, in large monospaced digits.
-
-**At what pace?** One computed sentence — *"At this pace you'll reach budget
-around 9:40 pm."* When there's nothing urgent to say, it compares you against
-yourself instead: *"Typical day by now: $34 — you're at $12."* On the Month tab
-it adds a runway line, *"On track for ~$X this month."*
-
-**Today's curve.** Cumulative spend hour by hour against a dotted budget
-ceiling, with the median of your recent days drawn faintly behind it — no
-legend, no label; the shape is the sentence. **Hover it** for a crosshair and a
-dot that snaps to the nearest hour you actually have a reading for, plus a
-floating readout in your local time. A gap hour never answers: the pointer past
-your last reading snaps back to it rather than inventing a value.
-
-**Which models?** Ranked by cost, with a Today / Month switcher. Each row shows
-the model, its share of the period's spend (`gpt-5 · 62%`), the cost, and the
-unit price in `$/M tokens` — because two models can burn identical tokens at
-wildly different prices, so raw token counts are a vanity metric.
-
-**How does this week compare?** Seven cells above the footer, a true
-Monday-to-Sunday calendar week — the letters are always `M T W T F S S`, so the
-row is a frame you learn rather than one that re-labels itself each morning. Each
-cell is shaded by that day's share of the week's biggest, the contribution-graph
-grammar, so the week's shape reads at a glance. Today wears a ring and advances
-through the fixed row as the week goes; the days still ahead sit empty, and a day
-that hasn't happened never joins the week's max. **Hover any cell** for that
-day's exact cost. A day with no reading stays silent rather than claiming
-`$0.00` — that would be a different claim. The strip appears once at least 4
-days of the current week carry data.
-
-### The chrome, top-right
-
-Two 20pt slots in the corner, outside the layout flow. Both are chrome, not
-data: neither dims when a reading goes stale.
-
-**The update bell.** A permanent status light, so "no news" is something you can
-actually read off the popover rather than infer from an absence. Grey and
-perfectly still when you're up to date — clicking it shows a quiet one-line card
-naming the version you're running, and offers nothing else, because there's
-nothing to do. Yellow and gently rocking when a newer GitHub release exists;
-clicking then gives you the one-line Homebrew update command with a **Copy**
-button, a link to the release notes, and **Skip this version**, which is
-remembered per version (skipping 1.0.1 won't hide 1.0.2). It checks at most once
-every six hours, stays quiet when offline, and never downloads or installs
-anything by itself.
-
-**The version dot.** A 6pt dot in the far corner. Hover it for the changelog
-card: the running version's own note first, then the recent history beneath it.
-The list is generated from `CHANGELOG.md` at build time, so it can't drift from
-the binary you're running.
-
-**The footer.** `Dashboard ↗` · `API key` · `Start at login` · a health dot
-that goes amber and dims everything when the gateway is unreachable.
-
-**Opening cold.** If today's local history holds a reading, the popover shows it
-immediately — dimmed, captioned *"Last reading · 4m ago"* — and the live poll
-brightens it in place. A brightness change, not a numbers jump. A true first run
-shows an honest spinner.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/section-install-dark.svg">
+  <img src=".github/assets/section-install-light.svg" alt="Install: vela-ishtar / install, update, remove" width="100%">
+</picture>
 
 ## Install
 
-**Homebrew (recommended):**
-
-```bash
-brew tap NSXBet/tap
-brew install --cask vela-ishtar
-xattr -cr "/Applications/Vela Ishtar.app"
+```sh
+brew install --cask nsxbet/tap/vela-ishtar
 open -a "Vela Ishtar"
 ```
 
-The tap is private to the NSXBet org — you need GitHub access to it. The
-`xattr -cr` clears the quarantine flag (the app is ad-hoc signed; we don't
-have an Apple Developer account yet).
+The tap and the releases are public. The app has no window and no Dock icon: look for the pill near the clock. On the first launch it asks for your gateway token and saves it in the macOS Keychain. It needs no other permission.
 
-**Update to a new version:**
+Without Homebrew:
 
-```bash
-brew update && brew upgrade --cask vela-ishtar
-xattr -cr "/Applications/Vela Ishtar.app"
-```
-
-That's the same one-liner the update bell hands you.
-
-**Direct download:**
-
-```bash
+```sh
 curl -LO https://github.com/NSXBet/vela-ishtar/releases/download/v1.0.5/VelaIshtar-1.0.5.zip
 unzip VelaIshtar-1.0.5.zip -d /Applications/
-xattr -cr "/Applications/Vela Ishtar.app"
-open -a "Vela Ishtar"
 ```
 
-**After launching:** there is no window — Vela Ishtar is a menu bar app.
-Look top-right, next to the clock: a small pill showing today's spend.
-Click it for the full popover. If you don't see the pill, your menu bar
-may be full (common on notched MacBooks) — quit a few other menu bar
-apps and relaunch.
+If you downloaded the file with a browser, run `xattr -cr "/Applications/Vela Ishtar.app"` before you open it.
 
-**From source** (no Xcode needed, Command Line Tools only):
+**Update.** The bell in the popover turns yellow when a new release exists, and gives you the command. The app never updates itself:
 
-```bash
+```sh
+brew update && brew upgrade --cask vela-ishtar
+```
+
+After an update, macOS can ask for your login password, because it sees the new version as another app. Choose **Always Allow** to let it read the token again.
+
+**Remove.** Turn off **Start at login** in the popover, then right-click the pill and quit. The app writes its history when it quits, so quit first:
+
+```sh
+brew uninstall --cask vela-ishtar
+rm -r ~/Library/Application\ Support/VelaIshtar
+security delete-generic-password -s com.nsxbet.velaishtar -a gateway-token
+defaults delete com.nsxbet.velaishtar
+```
+
+The last three lines delete the history, the token and the preferences.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/section-read-the-pill-dark.svg">
+  <img src=".github/assets/section-read-the-pill-light.svg" alt="Read the pill: vela-ishtar / border, amount, dot" width="100%">
+</picture>
+
+## Read the pill
+
+The line is your spend in the last hour, and the number is your spend today. The border is the budget: it starts at the top and fills clockwise.
+
+| Pill | State | When |
+| --- | --- | --- |
+| <img src="docs/assets/pill-dark.png" width="150" alt="Calm pill: $140.00, with a gray border drawn about a third of the way around"> | Calm | Below 50% of the daily budget |
+| <img src="docs/assets/pill-notice-dark.png" width="150" alt="Notice pill: $240.00, with a yellow border drawn more than half of the way around"> | Notice | From 50% |
+| <img src="docs/assets/pill-amber-dark.png" width="150" alt="Warning pill: $330.00, with an orange border drawn most of the way around"> | Warning | From 75% |
+| <img src="docs/assets/pill-exhausted-dark.png" width="150" alt="Alarm pill: $380.00, with a closed red border"> | Alarm | From 90%. At 100% the budget is exhausted, and the number dims too |
+| <img src="docs/assets/pill-stale-dark.png" width="150" alt="Stale pill: $180.40, with the border, the line and the number all dimmed"> | Stale | The last two requests or more failed. The numbers are the last good ones |
+| <img src="docs/assets/pill-model-alarm-at-calm-global-dark.png" width="150" alt="Pill with a model limit alert: $140.00, with a calm gray border and a red dot at the left end"> | One model | A red dot: one model reached 90% of its own daily limit, or is blocked. The border still shows the whole budget |
+
+The code of the app drew these pictures, with example numbers. The app asks the gateway for new numbers every 60 seconds.
+
+- **No daily limit on your account:** the border stays faint.
+- **A limit that is lifted for some time:** the red dot goes away until the limit returns.
+- **A rejected token:** the popover opens and asks for a new one.
+- **A small menu bar:** right-click the pill, then **Pill size**. *Compact* has no line and rounds the number. *Minimal* is the border alone. *Automatic* changes to it when the notch hides the pill.
+
+The same menu copies today's spend, opens the history folder, and quits the app.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/section-the-popover-dark.svg">
+  <img src=".github/assets/section-the-popover-light.svg" alt="The popover: vela-ishtar / one click for the details" width="100%">
+</picture>
+
+## The popover
+
+Click the pill to open it.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/diagram-popover-dark.svg">
+  <img src=".github/assets/diagram-popover-light.svg" alt="The popover, drawn with example numbers, and the question that each part answers. How much today: $330.00 of $400 today. At what pace: Budget reached around 9:49 pm, and On track for about $4316 this month. Is one model near its own limit: Model C, $12 of $20. What was the day like: the spend by hour under the line of the budget, with your typical day in gray. Which models: model-a has 62% and costs $204.60, model-b has 30% and costs $99.00, and Other costs $26.40, with requests and the price per million tokens. How is the week: one cell for each day from Monday to Sunday, and a ring on today. The last row has the links Dashboard, API key and Start at login, and a dot that is green while the gateway answers." width="100%">
+</picture>
+
+- **Typical day** is the median of your last 14 recorded days. It appears when at least five of them have a reading for that hour.
+- **API key** replaces the token. It never shows or copies the one you saved.
+- **Without an answer from the gateway**, the popover dims and says how old the data is. It hides the week, the typical day and the split by model.
+
+The [popover guide](docs/popover.md) has the rule behind each line, the bell and the version dot.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/section-your-data-dark.svg">
+  <img src=".github/assets/section-your-data-light.svg" alt="Your data: vela-ishtar / what it keeps and sends" width="100%">
+</picture>
+
+## Your data
+
+The app keeps these on your Mac. The two files are plain JSON:
+
+| What | Where |
+| --- | --- |
+| The gateway token | macOS Keychain, service `com.nsxbet.velaishtar`, account `gateway-token` |
+| Your spend by hour and your daily limit, for the last 90 days with data | `~/Library/Application Support/VelaIshtar/history.json` |
+| Your cost and tokens of the month by model, for the last 7 days with data | `~/Library/Application Support/VelaIshtar/snapshots.json` |
+| Pill size, last update check, skipped version | Preferences of `com.nsxbet.velaishtar` |
+
+It sends two requests, and has no analytics:
+
+| To | When | What it sends |
+| --- | --- | --- |
+| The gateway | Every 60 seconds, when you open the popover, and when the Mac wakes | `GET /v1/me/usage` with your token |
+| `api.github.com` | At launch or when you open the popover, at most once in six hours | A request for the latest release of this repository. No token and no usage data |
+
+**Dashboard** opens a page in your browser, and the app sends it nothing.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/section-development-dark.svg">
+  <img src=".github/assets/section-development-light.svg" alt="Development: vela-ishtar / build and test" width="100%">
+</picture>
+
+## Development
+
+You need macOS on Apple Silicon and the Xcode Command Line Tools. Xcode itself is optional.
+
+```sh
 git clone https://github.com/NSXBet/vela-ishtar.git
 cd vela-ishtar
-./build.sh
-open "build/Vela Ishtar.app"
-```
-
-On first launch the popover asks for your AI Hub token (the same `gt_…`
-token you use for the gateway). It's stored in your macOS Keychain and
-never leaves your Mac except to the AI Hub gateway. macOS asks once to
-authorize the Keychain item — that's normal.
-
-Optional: toggle **Start at login** in the popover footer.
-
-## How it works
-
-- Polls `GET https://ai-llm-gateway.fbr.land/v1/me/usage` every 60s with
-  your token. The response is scoped to you only.
-- Your daily budget resets at **midnight UTC** — that's how the gateway
-  buckets spend, so that's the boundary the pace sentence uses.
-- Your personal limit comes from the API, so the UI auto-scales whether
-  your budget is $100, $400, or anything else.
-- Hourly spend history is cached locally in
-  `~/Library/Application Support/VelaIshtar/history.json` — it powers
-  the curve, the week strip, and the median comparisons, and gets richer
-  the longer you run the app.
-
-**Days are the gateway's, not your clock's.** History is keyed by the API's
-`spend_date` label, because the two disagree around midnight — keying by local
-UTC used to file yesterday's total under today and make the curve visibly
-decrease within a day.
-
-**Models period switcher.** Month ranks models by current-month cost, straight
-from the API's `top_models`. Today gets its per-model split the same way — the
-gateway's `today_models` reports the spend day's cost, tokens, and requests per
-model, which the app reconciles against your authoritative daily total (any
-residue from other tokens or credentials lands in an explicit `Other` row). If
-the gateway can't provide a split — an older gateway build, or the two daily
-aggregates disagree beyond the restatement tolerance — you get your real daily
-total plus a line saying why there's no split, never a confident wrong
-breakdown. A Week segment was removed: `/v1/me/usage` has no weekly per-model
-endpoint.
-
-**Comparison surfaces wait for enough data.** The ghost curve and the median-day
-sentence need five past days holding a reading at the hour being compared; the
-week strip needs at least 4 days of the current week to carry data. Below that
-they stay hidden, and all three also stay hidden while a reading is stale —
-pinning "a typical day" against hours-old data would be a confident lie. Silence
-beats a number computed from thin data; that's the same rule everywhere in the
-app.
-
-**Update checks.** The app asks GitHub for the latest release tag at most once
-every six hours, and only to compare version numbers. It fails closed: offline,
-a rate limit, a draft, a prerelease, or a payload it can't parse all mean "no
-bell" rather than a false alarm. Nothing is downloaded or installed
-automatically — the bell hands you a Homebrew command and gets out of the way.
-"Skip this version" is remembered, per version.
-
-**Rebuilding from source:** each `./build.sh` changes the ad-hoc signature,
-so macOS may ask once for Keychain access on the first run of a new build.
-One prompt per rebuild; one-time for a build you keep. Apple Silicon only
-(arm64) for now.
-
-## Design principles
-
-Calm assurance. Facts, plainly stated, then silence. No leaderboards, no
-notifications, no "AI insights", no celebration mechanics. Monochrome
-everywhere except the budget border, which is the one thing allowed to raise
-its voice — and only in one direction, as spend climbs.
-
-Two rules earn most of the behaviour above:
-
-- **Never show a number the data doesn't support.** Gaps stay gaps, derived
-  splits that don't reconcile aren't shown, stale readings are dimmed and
-  bannered, and every comparison surface waits for enough history.
-- **The fewer pixels that move, the more each one means.** The card is a fixed
-  height in both periods, so a tab tap moves nothing but the indicator. Motion
-  is reserved for four things — the curve's draw-on, the sonar ring that
-  announces the scrubber, the period indicator's slide, and the update bell's
-  rock — and every one of them is off under Reduce Motion.
-
-## Tech
-
-Pure AppKit + Swift 6, zero dependencies, ~6,500 LOC (comments included — this
-codebase explains itself). Builds with bare `swiftc` into an ad-hoc-signed
-`.app` — no Xcode. SwiftPM runs the unit tests.
-
-```bash
 make test     # 275 unit tests
-./build.sh    # compile + bundle + ad-hoc sign into build/Vela Ishtar.app
-make release  # sync README, rebuild, zip for the Homebrew cask
+./build.sh    # builds and signs build/Vela Ishtar.app
 ```
 
-The split is deliberate. `Sources/VelaCore` is pure Foundation and holds every
-rule worth pinning — pace verdicts and the median-day benchmark, the week
-window, cell-intensity buckets, the budget border's dash math and colour
-thresholds, hover-readout text, the Today-by-model reconciliation of the
-gateway's `today_models` rows against the authoritative daily total, footer
-arithmetic, semver comparison — so all of it is unit-tested. `Sources/App` is
-AppKit rendering and event handling, verified on screen rather than in tests:
-geometry that only means something once it's drawn.
+`make run` builds the app and opens it. The local signature changes with each build, so macOS can ask for access to the Keychain again. A [signing certificate](docs/keychain-signing.md) stops that.
 
-Every bugfix that has a VelaCore seam gets a regression test that fails without
-the fix. Ones that don't — pixel alignment, tracking areas, layer transforms —
-are verified by rendering offscreen and probing the result.
+| Path | What |
+| --- | --- |
+| [`Sources/VelaCore/`](Sources/VelaCore) | The rules: thresholds, pace, history, week, releases. Foundation only, with unit tests |
+| [`Sources/App/`](Sources/App) | The AppKit interface, the network and the Keychain. It has no unit tests |
+| [`Tests/VelaCoreTests/`](Tests/VelaCoreTests) | The tests |
+| [`Tools/snapshot_main.swift`](Tools/snapshot_main.swift) | Draws the pictures of the pill |
+| [`docs/gateway.md`](docs/gateway.md) | The request, the answer, and how to use another gateway |
+| [`docs/releasing.md`](docs/releasing.md) | How to publish a version |
+| [`CHANGELOG.md`](CHANGELOG.md) | What changed. The version dot shows its last three entries |
 
-## Release checklist
+Two rules guide a change:
 
-Single source of truth for the version is `Info.plist`. Everything else
-(README badge, install URL, the in-app what's-new list) derives from it or from
-`CHANGELOG.md` at build time — edit those two files, never the derived bits by
-hand.
+- **Never show a number that the data does not support.** A missing hour stays empty, and a split that does not add up stays hidden.
+- **Move few pixels.** The height is the same for Today and Month, and each animation is off under Reduce Motion.
 
-1. Bump **both** `CFBundleShortVersionString` and `CFBundleVersion` in
-   `Info.plist`.
-2. Add a `## [x.y.z]` section to the top of `CHANGELOG.md`; the first line
-   after each header is the one-liner that ships in the version dot's
-   what's-new list.
-3. `make test` — all green.
-4. `make release` — syncs the README (`readme-version`), rebuilds, and
-   zips `build/VelaIshtar-x.y.z.zip` with its SHA256.
-5. Commit, tag `vx.y.z`, push branch + tag.
-6. `gh release create vx.y.z build/VelaIshtar-x.y.z.zip …`, then bump
-   the cask in `NSXBet/homebrew-tap` (version + sha256).
-7. Verify the 3-way match: tag commit == release asset digest == cask
-   sha256 == live download.
+A rule goes in `VelaCore`, with a test. A bug fix there gets a test that fails without the fix.
 
-## Privacy
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/section-license-dark.svg">
+  <img src=".github/assets/section-license-light.svg" alt="License: vela-ishtar / what the files say" width="100%">
+</picture>
 
-Reads only your own usage. Stores only your token (Keychain) and your
-spend history (a local file). No analytics, no telemetry, no tracking.
+## License
 
-It talks to exactly two hosts, and only these two: the AI Hub gateway (your
-usage, with your token) and `api.github.com` (an unauthenticated read of the
-latest release tag, at most once every six hours, to decide whether to show the
-update bell). The GitHub call sends no token and no usage data.
+This repository has no license file, so the default copyright rules apply to the code.
