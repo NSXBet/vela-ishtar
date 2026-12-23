@@ -1,0 +1,61 @@
+.github/assets/banner-hero-dark.svg
+  s_2441a4377d6c0b::t_57c73122359872 1
+.github/assets/banner-hero-light.svg
+  s_2441a4377d6c0b::t_fd559333d221cd 1
+.github/assets/diagram-popover-dark.svg
+  s_2441a4377d6c0b::t_fd0a7677b76da9 1
+.github/assets/diagram-popover-light.svg
+  s_2441a4377d6c0b::t_46c0be02c24584 1
+.github/assets/section-development-dark.svg
+  s_2441a4377d6c0b::t_d034adcd3aeab2 1
+.github/assets/section-development-light.svg
+  s_2441a4377d6c0b::t_6f8da85a20213b 1
+.github/assets/section-install-dark.svg
+  s_2441a4377d6c0b::t_447d1daed8f5c6 1
+.github/assets/section-install-light.svg
+  s_2441a4377d6c0b::t_41aabc9d282c07 1
+.github/assets/section-is-it-for-you-dark.svg
+  s_2441a4377d6c0b::t_3fc870b7b4a455 1
+.github/assets/section-is-it-for-you-light.svg
+  s_2441a4377d6c0b::t_fcd8c592a0529c 1
+.github/assets/section-license-dark.svg
+  s_2441a4377d6c0b::t_6f95def38e26c9 1
+.github/assets/section-license-light.svg
+  s_2441a4377d6c0b::t_44780383d3a4c7 1
+.github/assets/section-read-the-pill-dark.svg
+  s_2441a4377d6c0b::t_7dded8026ad94d 1
+.github/assets/section-read-the-pill-light.svg
+  s_2441a4377d6c0b::t_13fdc6c30a8eca 1
+.github/assets/section-the-popover-dark.svg
+  s_2441a4377d6c0b::t_aaeda5bf402171 1
+.github/assets/section-the-popover-light.svg
+  s_2441a4377d6c0b::t_24dae15ca65785 1
+.github/assets/section-your-data-dark.svg
+  s_2441a4377d6c0b::t_9d2c42cd0e5bb0 1
+.github/assets/section-your-data-light.svg
+  s_2441a4377d6c0b::t_f772e7d24882ea 1
+README.md
+  s_2441a4377d6c0b::t_8a6cf9fdf2d450 1-43,45,47-50,52,54,56-59,61,63,65-67,69,71,73-78,80,82-85,87,89-112,116,118-121,123-125,127,129-132,134,136,138-143,145,147-152,154-157,159,161-163,167,170-196
+docs/gateway.md
+  s_2441a4377d6c0b::t_ac801da472f11e 1-74
+docs/popover.md
+  s_2441a4377d6c0b::t_e82f108490d926 1-65
+docs/releasing.md
+  s_2441a4377d6c0b::t_1fed65dea9f335 1-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1ec2cd9c7160442f3bad42c93e7f39891c2f1647",
+  "prompts": {},
+  "sessions": {
+    "s_2441a4377d6c0b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4384f2ab-7f98-4d58-9770-d997de0f0cc5",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "gtkatakura <gt.katakura@gmail.com>"
+    }
+  }
+}
